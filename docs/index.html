@@ -3,32 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Slopsquatting, MCP Config Security &amp; Schema Token Tax Guide (2027)</title>
-<meta name="description" content="Catch hallucinated npm/PyPI packages (slopsquatting), unpinned npx -y MCP commands, hardcoded secrets, and bloated MCP tool schemas locally.">
-<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:820px;margin:2rem auto;padding:0 1.25rem;line-height:1.65;color:#111}code,pre{background:#f4f4f6;padding:.15rem .35rem;border-radius:4px}pre{padding:1rem;overflow-x:auto}a{color:#0b57d0}</style>
+<title>AI Slopsquat &amp; MCP Guard — First local scan</title>
+<meta name="description" content="Install the editor extension and reproduce a dependency warning with one line of sample JSON. Compare free local checks with optional report export.">
+<style>
+*{box-sizing:border-box}body{background:#f5f7fb;color:#18283e;font:1rem/1.58 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}main{max-width:760px;margin:auto;padding:clamp(16px,4vw,42px)}h1,h2{line-height:1.17;letter-spacing:-.03em}h1{font-size:clamp(2rem,6vw,3.1rem);margin:.35em 0}h2{font-size:1.33rem}a{color:#104fa8;text-underline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}nav a{padding:10px 14px;background:white;border:1px solid #b6c9df;border-radius:8px;text-decoration:none;font-weight:600}nav a:first-child{background:#164cc4;color:white;border-color:#164cc4}a:focus-visible,summary:focus-visible{outline:3px solid #bd4c0b;outline-offset:3px}section{padding:0 18px 16px;margin:26px 0;border:1px solid #cfdaea;border-radius:16px;background:white}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#112641;color:#b5f7dc;padding:14px;border-radius:9px}code{overflow-wrap:anywhere}details{background:#eef5ff;padding:12px;border-radius:8px}summary{cursor:pointer;font-weight:650}small{font-weight:750;color:#235097;letter-spacing:.08em}
+</style>
 </head>
-<body>
-<h1>AI Slopsquatting, MCP Config Security &amp; Schema Token Tax Guide (2027)</h1>
-<p>Open-source security documentation companion for <code>xiaomo945/ai-slopsquat-mcp-guard</code> (MIT IDE extension on Open VSX and GitHub Action <code>@v1</code> with SARIF 2.1.0 output).</p>
-<h2>What Local Static Scanning Catches</h2>
-<ul>
-  <li>Hallucinated npm and PyPI package names (slopsquatting) and unpinned <code>*</code> / <code>latest</code> dependency specifiers.</li>
-  <li>Unpinned <code>npx -y</code> / <code>uvx</code> MCP server invocations, root filesystem mounts (<code>/</code>), and hardcoded <code>sk-</code> / <code>ghp_</code> / <code>AKIA</code> tokens inside <code>.cursor/mcp.json</code> and <code>.vscode/mcp.json</code>.</li>
-  <li>Bloated MCP tool schemas causing 4,000+ token overhead per turn and prompt-cache invalidation.</li>
-</ul>
-<h2>Empirical Benchmark &amp; Zero-Upload Security Tools</h2>
-<ul>
-  <li><a href="https://tryouraitools.com/research/mcp-schema-token-tax-benchmark-2027/">2027 MCP Schema Token Tax &amp; Cache Invalidation Benchmark (32 Open-Source npm MCP Servers)</a></li>
+<body><main>
+<small>AI SLOPSQUAT &amp; MCP GUARD</small>
+<h1>Catch a floating dependency before you install it</h1>
+<p>Run a free local scan in an empty folder. No account, key or real project needed for this example.</p>
+<nav aria-label="Install"><a href="https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-slopsquat-mcp-guard">Install in VS Code</a><a href="https://open-vsx.org/extension/flyinghippo/ai-slopsquat-mcp-guard">Open VSX</a><a href="https://github.com/marketplace/actions/ai-slopsquat-mcp-config-guard">GitHub Action</a></nav>
+<section>
+<h2>1. Save one file</h2>
+<p>Open an empty folder with the extension enabled. Save this sample as <code>package.json</code>. Do not install the sample dependency.</p>
+<pre><code>{"dependencies":{"demo-widget":"latest"}}</code></pre>
+<h2>2. Run the local command</h2>
+<p>Open the Command Palette with Ctrl+Shift+P or Cmd+Shift+P. Select <strong>SlopSquat &amp; MCP Guard: Scan Workspace (Free Local)</strong>.</p>
+<details><summary>What should I see?</summary>
+<p>One warning for <code>demo-widget@latest</code>. The tag can point to a different version later. If the scan finds zero files, confirm you saved the file in the opened folder.</p>
+<p>Change <code>latest</code> to <code>1.0.0</code>, save and scan again. The wildcard warning disappears. This exercise checks the version format only. The local scan cannot confirm package ownership, existence or safety.</p></details>
+</section>
+<h2>What should I use next?</h2>
+<p><strong>Editing locally.</strong> Keep using the free scan for dependency patterns and supported MCP configuration checks. Live registry verification is a separate online operation.</p>
+<p><strong>Sharing a report.</strong> The editor's SARIF and pull request report export requires a paid key. Check the GitHub Action first if you only need CI output.</p>
+<p><a href="https://github.com/xiaomo945/ai-slopsquat-mcp-guard#readme">Compare plans and read setup instructions on GitHub</a></p>
+<h2>Related browser tools</h2>
+<ul>  <li><a href="https://tryouraitools.com/research/mcp-schema-token-tax-benchmark-2027/">2027 MCP Schema Token Tax &amp; Cache Invalidation Benchmark (32 Open-Source npm MCP Servers)</a></li>
   <li><a href="https://tryouraitools.com/tools/mcp-token-calculator/">Free Zero-Upload MCP Token Calculator &amp; Cache Tax Auditor (TryOurAITools)</a></li>
   <li><a href="https://tryouraitools.com/tools/vibecheck-rls-claude-audit/">Zero-Upload VibeCheck RLS &amp; Claude/MCP Config Auditor</a></li>
   <li><a href="https://tryouraitools.com/tools/us-1099-nec-tax-estimator/">Zero-Upload US 1099-NEC Tax Estimator</a></li>
-  <li><a href="https://tryouraitools.com/kit/">TryOurAITools Zero-Upload Compliance &amp; Security Toolkits</a></li>
-</ul>
-
+  <li><a href="https://tryouraitools.com/kit/">TryOurAITools Zero-Upload Compliance &amp; Security Toolkits</a></li></ul>
+<h2>Research archive</h2>
 <section class="card" style="margin-top:16px"><h3>2027 PCI DSS 4.0.1 Req 6.4.3 Script &amp; SRI Audit (Study #18)</h3><p>Empirical client-side script security benchmark: <a href="https://tryouraitools.com/research/pci-dss-643-client-side-script-sri-csp-audit-2027/">Read Full Study #18 Canonical Report on TryOurAITools</a>.</p></section>
-
 <section class="card" style="margin-top:16px"><h3>2027 Top 120 npm MCP Supply-Chain Provenance Audit (Study #20 · 1.3B Monthly DLs)</h3><p>Empirical npm provenance &amp; security audit of 120 popular MCP packages: <a href="https://tryouraitools.com/research/mcp-npm-supply-chain-provenance-audit-2027/">Read Full Study #20 Canonical Report on TryOurAITools</a>.</p></section>
-
 <section class="card" style="margin-top:16px"><h3>2027 Python PyPI MCP Supply-Chain &amp; PEP 740 Audit (Study #22)</h3><p>Empirical Python PyPI PEP 740 attestation &amp; MCP package security audit: <a href="https://tryouraitools.com/research/python-pypi-mcp-supply-chain-pep740-audit-2027/">Read Full Study #22 Canonical Report on TryOurAITools</a>.</p></section>
-</body>
-</html>
+</main></body></html>

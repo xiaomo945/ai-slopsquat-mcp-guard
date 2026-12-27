@@ -1,8 +1,21 @@
-[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
+# AI SlopSquat & MCP Config Guard
 
-﻿# AI SlopSquat & MCP Config Guard (VS Code, Open VSX & GitHub Action)
+Check dependency files and MCP settings in your editor. The free local scan flags patterns worth reviewing, including floating versions and some common package-name mistakes.
 
-Protect **Cursor, Windsurf, VS Code, and VSCodium** projects from **AI coding supply-chain attacks** and **misconfigured MCP servers** (`Copy Manager Expense Note` for instant PDF/VAT receipt via Creem).
+[Install in VS Code](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-slopsquat-mcp-guard) · [Open VSX](https://open-vsx.org/extension/flyinghippo/ai-slopsquat-mcp-guard) · [GitHub Action](https://github.com/marketplace/actions/ai-slopsquat-mcp-config-guard)
+
+## Try a local scan without installing a dependency
+
+1. Open an empty folder in the editor with the extension enabled. Save the line below as `package.json`. Use it as text only. Do not run a package installer.
+
+   ```json
+   {"dependencies":{"demo-widget":"latest"}}
+   ```
+
+2. Open the Command Palette and run **SlopSquat & MCP Guard: Scan Workspace (Free Local)**. Expect one warning about `demo-widget@latest`.
+3. Replace `latest` with `1.0.0`, save and scan again. The wildcard warning clears. This synthetic name and version illustrate a rule. A clean local result cannot establish that a package exists or is safe.
+
+**When would I pay?** Stay on the free local scan for editor warnings. The extension's SARIF and pull request report export requires a paid key. For CI, check the GitHub Action above before buying. Live registry checks are a separate online operation.
 
 > **Pro (1-Field IDE Activation, No Account Required):**
 > - **30-Day Pass ($9, 1,000 live checks)**: [Get $9 Starter Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx) | **Annual ($49/yr, 10k/mo)**: [Get Annual Pro](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv) | **Monthly ($19/mo)**: [Get Monthly Pro](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
@@ -74,3 +87,5 @@ npm run package
 - **Live Study #20 Canonical Report (Top 120 npm MCP Supply-Chain Provenance Audit)**: [Read Full Canonical Report](https://tryouraitools.com/research/mcp-npm-supply-chain-provenance-audit-2027/)
 - **Study #22 (2027 Python PyPI MCP PEP 740 Attestation & Supply-Chain Audit)**: [View Open Findings Gist](https://gist.github.com/xiaomo945/1e2347fa789818e5efc6ee95f3f5761c) · [Companion npm MCP Study #20](https://tryouraitools.com/research/mcp-npm-supply-chain-provenance-audit-2027/)
 - **Live Study #22 Canonical Report (2027 Python PyPI MCP Supply-Chain & PEP 740 Audit)**: [Read Full Canonical Report](https://tryouraitools.com/research/python-pypi-mcp-supply-chain-pep740-audit-2027/)
+
+[![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
