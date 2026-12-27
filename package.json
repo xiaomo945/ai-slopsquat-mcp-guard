@@ -75,7 +75,7 @@
       },
       {
         "command": "slopsquatMcpGuard.verifyLiveRegistry",
-        "title": "SlopSquat & MCP Guard: Verify Live npm/PyPI 404 & OSV CVEs (5 free/day - package names only)"
+        "title": "SlopSquat & MCP Guard: Verify Live npm/PyPI 404 & OSV CVEs (2 free calls/day per IP - package names and versions only)"
       },
       {
         "command": "slopsquatMcpGuard.exportProReport",

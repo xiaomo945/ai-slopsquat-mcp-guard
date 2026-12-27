@@ -1,4 +1,5 @@
 'use strict';
+const { formatAllowance } = require('./allowance');
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -82,12 +83,12 @@ class GuardTreeProvider {
     if (el) return [];
     const items = [
       new GuardItem(
-        this.hasProKey ? 'Tier: PRO ACTIVE' : 'Tier: FREE (Local + 5/day Live Check)',
+        this.hasProKey ? 'Tier: KEY SAVED' : 'Tier: FREE (Local + 2 live calls/day per IP)',
         this.hasProKey ? 'Click to update key' : 'Unlock $9 Pass / $19/mo / $49/yr',
         { command: this.hasProKey ? 'slopsquatMcpGuard.activateKey' : 'slopsquatMcpGuard.openUpgrade', title: 'Manage Plan' },
       ),
       new GuardItem(
-        'Verify Live npm/PyPI 404 & OSV CVEs (5 free/day)',
+        'Verify Live npm/PyPI 404 & OSV CVEs (2 free calls/day per IP)',
         'Opt-in: sends package names+versions only',
         { command: 'slopsquatMcpGuard.verifyLiveRegistry', title: 'Verify Live Registry & CVEs' },
       ),
@@ -203,7 +204,7 @@ function createCodeLensProvider(getState) {
         if (!hasProKey && remainingFree === 0) {
           lenses.push(
             new vscode.CodeLens(range, {
-              title: '$(lock) 0/5 free live checks left - Unlock $9 / 30d Pass',
+              title: '$(lock) Daily free calls used - Unlock $9 / 30d Pass',
               command: 'slopsquatMcpGuard.openUpgrade',
             }),
           );
@@ -211,8 +212,8 @@ function createCodeLensProvider(getState) {
           const remLabel = hasProKey
             ? 'Pro Live Check'
             : typeof remainingFree === 'number'
-              ? `${remainingFree}/5 free left`
-              : '5 free/day';
+              ? `${remainingFree} free calls left`
+              : '2 free calls/day per IP';
           lenses.push(
             new vscode.CodeLens(range, {
               title: `$(shield) Verify Live Registry & CVEs (${remLabel})`,
@@ -235,7 +236,7 @@ function createQuickFixProvider() {
       const first = relevant[0];
 
       const liveAction = new vscode.CodeAction(
-        'SlopSquat Guard: Verify Live npm/PyPI 404 & OSV CVEs (5 free/day - package names only)',
+        'SlopSquat Guard: Verify Live npm/PyPI 404 & OSV CVEs (2 free calls/day per IP - package names and versions only)',
         vscode.CodeActionKind.QuickFix,
       );
       liveAction.command = {
@@ -310,13 +311,13 @@ function activate(context) {
     const m = audit.metrics;
     const total = m.criticalCount + m.highCount + m.warnCount;
     if (!lastHasProKey && lastRemainingFree === 0) {
-      statusBar.text = '$(lock) 0/5 live checks - Unlock $9';
+      statusBar.text = '$(lock) Daily free calls used - Unlock $9';
       statusBar.command = 'slopsquatMcpGuard.openUpgrade';
       statusBar.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
       return;
     }
     statusBar.command = 'slopsquatMcpGuard.scanWorkspace';
-    const quotaSuffix = !lastHasProKey && typeof lastRemainingFree === 'number' ? ` (${lastRemainingFree}/5 free)` : '';
+    const quotaSuffix = !lastHasProKey && typeof lastRemainingFree === 'number' ? ` (${lastRemainingFree} free calls left)` : '';
     if (total > 0) {
       statusBar.text = `$(warning) ${total} AI/MCP Risk${total === 1 ? '' : 's'} (Fix)${quotaSuffix}`;
       statusBar.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
@@ -552,7 +553,7 @@ function renderSlopsquatWebviewHtml({ audit, unlocked, gatewayStatus = '', first
         const liveCount = liveRes.findings.length;
         const buttons = liveCount > 0 && !key ? ['Export SARIF/PR ($9 Pass / Pro)'] : [];
         const pick = await vscode.window.showInformationMessage(
-          `Live npm/PyPI & OSV.dev check (${liveRes.checkedCount} package names only, zero source sent)${remText}: ${liveCount} live risk(s) found.`,
+          `Live npm/PyPI & OSV.dev check (${liveRes.checkedCount} package names and versions only, zero source sent)${remText}: ${liveCount} live risk(s) found.`,
           ...buttons,
         );
         if (pick === 'Export SARIF/PR ($9 Pass / Pro)') {
@@ -561,11 +562,15 @@ function renderSlopsquatWebviewHtml({ audit, unlocked, gatewayStatus = '', first
         maybePromptForReview(context);
       } catch (err) {
         if (err && err.quotaExceeded) {
+          if (key) {
+            vscode.window.showWarningMessage('Hosted request limited. Check the current plan and reset time before retrying. Local scans remain available.');
+            return;
+          }
           lastRemainingFree = 0;
           updateStatusBar(audit);
           codeLensProvider.refresh();
           const choice = await vscode.window.showWarningMessage(
-            'Daily free live check limit (5/day) reached! Unlock 1,000 live npm/PyPI/OSV CVE checks + SARIF export (Company card friendly: instant PDF/VAT receipt via Creem):',
+            'Free calls unavailable for this IP. Continue locally, wait for the daily reset, or choose a 30-day pass.',
             'Get $9 Starter Pass (30d)',
             'Copy Manager Expense Note',
             'Enter Checkout ID (ch_...)',
@@ -600,7 +605,7 @@ function renderSlopsquatWebviewHtml({ audit, unlocked, gatewayStatus = '', first
           await context.secrets.store(SECRET_KEY_ID, claimed.apiKey);
           await runFreeScan();
           vscode.window.showInformationMessage(
-            `Pro Activated (${claimed.tier.toUpperCase()} - ${claimed.monthlyQuota.toLocaleString('en-US')} live checks/mo). Saved securely in IDE SecretStorage.`,
+            `Pro Activated (${claimed.tier.toUpperCase()} - ${formatAllowance(claimed.tier, claimed.monthlyQuota)}). Saved securely in IDE SecretStorage.`,
           );
         } catch (err) {
           vscode.window.showErrorMessage(`SlopSquat Pro activation failed: ${err.message}`);

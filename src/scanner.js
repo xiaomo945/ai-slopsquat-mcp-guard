@@ -48,7 +48,7 @@ async function claimKeyFromCheckoutId(rawInput, { fetchImpl = fetch } = {}) {
     ok: true,
     apiKey: String(data.apiKey),
     tier: String(data.tier || 'pro'),
-    monthlyQuota: Number(data.monthlyQuota || 1000),
+    monthlyQuota: Number(data.monthlyQuota || 0),
     checkoutId,
   };
 }
@@ -416,7 +416,7 @@ async function callGatewayTool(gatewayUrl, bearerKey, toolName, args, fetchImpl)
   if (res.status === 429) {
     const err = new Error(
       payload?.error?.message ||
-        'Daily free live check limit (5/day) reached. Unlock 1,000 live checks with the $9 30-Day Starter Pass.',
+        'Hosted request limit reached. Check the current allowance before retrying.',
     );
     err.quotaExceeded = true;
     err.httpStatus = 429;

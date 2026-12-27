@@ -1,18 +1,28 @@
 [![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 
-﻿# AI SlopSquat & MCP Config Guard (VS Code, Open VSX & GitHub Action)
+# AI SlopSquat & MCP Config Guard (VS Code, Open VSX & GitHub Action)
 
 Protect **Cursor, Windsurf, VS Code, and VSCodium** projects from **AI coding supply-chain attacks** and **misconfigured MCP servers** (`Copy Manager Expense Note` for instant PDF/VAT receipt via Creem).
 
-> **Pro (1-Field IDE Activation, No Account Required):**
-> - **30-Day Pass ($9, 1,000 live checks)**: [Get $9 Starter Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx) | **Annual ($49/yr, 10k/mo)**: [Get Annual Pro](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv) | **Monthly ($19/mo)**: [Get Monthly Pro](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
+Start with a free local scan. Hosted checks share 2 calls/day per IP.
+
+> **Optional hosted plans**
+> - **30-Day Pass ($9, 1,000 live calls)**: [Get $9 Starter Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx) | **Annual ($49/yr, 10k/mo)**: [Get Annual Pro](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv) | **Monthly ($19/mo)**: [Get Monthly Pro](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
 > - **Free Online Web Tool**: [tryouraitools.com/tools/vibecheck-rls-claude-audit/](https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=openvsx&utm_medium=readme&utm_campaign=exp004_slopsquat) | **Claim Key**: [slopsquat-api.tryouraitools.com/claim](https://slopsquat-api.tryouraitools.com/claim)
 > - **Installs**: [VS Code](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-slopsquat-mcp-guard) · [Open VSX](https://open-vsx.org/extension/flyinghippo/ai-slopsquat-mcp-guard) · [GitHub Action](https://github.com/marketplace/actions/ai-slopsquat-mcp-config-guard)
+
+## Start free
+
+Install from the links above and run **Scan Workspace (Free Local)** from the extension sidebar. Local analysis does not use the hosted allowance. To try hosted checks, select the live option only if you can share dependency names and versions with the service.
+
+**Count calls, not clicks.** Registry and OSV lookups are separate gateway calls. A single ecosystem can use both free calls in one run. A shared office IP shares the same daily allowance. A partial result does not mean all checks ran.
+
+**Which option fits?** Keep local scans free. For a single project, the $9 pass covers 1,000 calls over 30 days. For ongoing use compare monthly quotas and the full renewal price below.
 
 | Capability | Free (Built-In) | 30-Day Pass ($9) | Starter Pro ($19/mo) | Annual Pro ($49/yr) |
 | :--- | :---: | :---: | :---: | :---: |
 | Local zero-upload `package.json`, `requirements.txt` & `mcp.json` scan | Unlimited | Unlimited | Unlimited | Unlimited |
-| Explicit opt-in live npm/PyPI 404, 30-day age & OSV CVE checks | 5/day | 1,000 / 30d | 1,000/mo | 10,000/mo |
+| Explicit opt-in live npm/PyPI 404, 30-day age & OSV CVE checks | 2/day per IP | 1,000 / 30d | 1,000/mo | 10,000/mo |
 | 1-Click SARIF 2.1.0 & PR Markdown Security Report Export | - | Included | Included | Included |
 | Inline CodeLens + Manager Expense Note | Included | Included | Included | Included |
 | Account creation required? | None | None (1-field key) | None (1-field key) | None (1-field key) |
@@ -29,11 +39,11 @@ Protect **Cursor, Windsurf, VS Code, and VSCodium** projects from **AI coding su
    - Unencrypted `http://` remote MCP URLs (non-localhost)
 
 ## Pro Audit & Export ($9 Starter Pass, $19/mo or $49/yr via Creem)
-- **Live npm / PyPI Existence, 30-Day Age & OSV CVE Check** via our Hosted MCP Gateway (`https://slopsquat-api.tryouraitools.com/mcp`, explicit opt-in with 5 free daily calls without signup; sends package names & versions only).
+- **Live npm / PyPI Existence, 30-Day Age & OSV CVE Check** via our Hosted MCP Gateway (`https://slopsquat-api.tryouraitools.com/mcp`, explicit opt-in with 2 free daily calls per IP without signup; sends package names & versions only).
 - **1-Click SARIF 2.1.0 & Markdown PR Security Report Export** (writes `.slopsquat-guard/report.sarif.json` and `.slopsquat-guard/PR_SECURITY_REPORT.md` for GitHub Code Scanning & PR reviews).
 - **Instant Activation**:
-  - 30-Day Starter Pass ($9 for 30 days, 1,000 live checks): `https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx`
-  - Starter Pro Export ($19/mo, 1,000 live checks/mo, cancel anytime): `https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1`
+  - 30-Day Starter Pass ($9 for 30 days, 1,000 live calls): `https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx`
+  - Starter Pro Export ($19/mo, 1,000 live calls/mo, cancel anytime): `https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1`
   - Annual Pro Bundle ($49/yr via Creem): `https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv`
   - Self-serve Bearer key claim: `https://slopsquat-api.tryouraitools.com/claim`
 
