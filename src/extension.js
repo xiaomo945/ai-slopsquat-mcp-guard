@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vscode = require('vscode');
 const {
-  CREEM_PRO_ANNUAL_URL,
   CREEM_PRO_MONTHLY_URL,
   CREEM_STARTER_PASS_9_URL,
   KEY_CLAIM_URL,
@@ -83,7 +82,7 @@ class GuardTreeProvider {
     const items = [
       new GuardItem(
         this.hasProKey ? 'Tier: PRO ACTIVE' : 'Tier: FREE (Local + 5/day Live Check)',
-        this.hasProKey ? 'Click to update key' : 'Unlock $9 Pass / $19/mo / $49/yr',
+        this.hasProKey ? 'Click to update key' : 'Unlock $9 Pass / $19/mo',
         { command: this.hasProKey ? 'slopsquatMcpGuard.activateKey' : 'slopsquatMcpGuard.openUpgrade', title: 'Manage Plan' },
       ),
       new GuardItem(
@@ -164,7 +163,6 @@ async function showUpgradePicker() {
     [
       { label: '30-Day Starter Pass ($9 via Creem - Instant PDF/VAT Receipt)', description: '1,000 live npm/PyPI/OSV CVE checks + SARIF & PR Export (company card friendly)', url: CREEM_STARTER_PASS_9_URL },
       { label: 'Starter Pro Monthly ($19/mo via Creem)', description: '1,000 live npm/PyPI/OSV checks/mo + SARIF & PR Export', url: CREEM_PRO_MONTHLY_URL },
-      { label: 'Annual Pro Bundle ($49/yr via Creem - Save 78%)', description: '10,000 live checks/mo + SARIF & PR Security Report Export', url: CREEM_PRO_ANNUAL_URL },
       { label: 'Copy Manager Expense Note (60s Company Card Reimbursement)', description: 'Copies a 2-line Slack/email expense request with PDF/VAT receipt note', action: 'copyExpense' },
       { label: 'Already paid? Claim Bearer Key online', description: 'Verify Creem checkout_id in 1 second', url: KEY_CLAIM_URL },
     ],
@@ -247,7 +245,7 @@ function createQuickFixProvider() {
       actions.push(liveAction);
 
       const proAction = new vscode.CodeAction(
-        'SlopSquat Pro: Export Full SARIF & PR Security Report ($9 Pass / $19/mo / $49/yr)',
+        'SlopSquat Pro: Export Full SARIF & PR Security Report ($9 Pass / $19/mo)',
         vscode.CodeActionKind.QuickFix,
       );
       proAction.command = {
@@ -622,13 +620,13 @@ function renderSlopsquatWebviewHtml({ audit, unlocked, gatewayStatus = '', first
       const key = await context.secrets.get(SECRET_KEY_ID);
       if (!key) {
         const choice = await vscode.window.showWarningMessage(
-          'Pro SARIF & PR Security Report export requires a $9 30-Day Starter Pass, $19/mo Starter Pro, or $49/yr Annual key via Creem.',
+          'Pro SARIF & PR Security Report export requires a $9 30-Day Starter Pass or $19/mo Starter Pro key via Creem.',
           'Get $9 Starter Pass (30d)',
-          'All Plans ($19/mo / $49/yr)',
+          'View other plans',
           'Enter Checkout ID / Key',
         );
         if (choice === 'Get $9 Starter Pass (30d)') vscode.env.openExternal(vscode.Uri.parse(CREEM_STARTER_PASS_9_URL));
-        if (choice === 'All Plans ($19/mo / $49/yr)') await showUpgradePicker();
+        if (choice === 'View other plans') await showUpgradePicker();
         if (choice === 'Enter Checkout ID / Key') await vscode.commands.executeCommand('slopsquatMcpGuard.activateKey');
         return;
       }

@@ -6,7 +6,6 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const {
-  CREEM_PRO_ANNUAL_URL,
   CREEM_PRO_MONTHLY_URL,
   CREEM_STARTER_PASS_9_URL,
   MANAGER_EXPENSE_NOTE,
@@ -114,7 +113,6 @@ test('verifyPackagesWithHostedGateway flags live 404 phantom packages and builds
   assert.ok(md.includes('SLOPSQUAT_PHANTOM_404'));
   assert.ok(md.includes('utm_source=openvsx&utm_medium=ext&utm_campaign=exp004_slopsquat'));
   assert.ok(CREEM_PRO_MONTHLY_URL.includes('https://www.creem.io/product/'));
-  assert.ok(CREEM_PRO_ANNUAL_URL.includes('https://www.creem.io/product/'));
 });
 
 test('package.json manifest and README are valid for Open VSX & VS Code Marketplace (Track B only, zero secrets)', () => {
@@ -129,8 +127,8 @@ test('package.json manifest and README are valid for Open VSX & VS Code Marketpl
   const readme = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'README.md'), 'utf8');
   assert.ok(readme.includes('PDF/VAT receipt via Creem'));
   assert.ok(readme.includes('prod_34dKCEf27Tx4xWTisGufUx'));
-  assert.ok(readme.indexOf('prod_4jslo9QjLAJehF1jED0zLv') > 0 && readme.indexOf('prod_4jslo9QjLAJehF1jED0zLv') < 1000);
-  assert.ok(readme.indexOf('prod_6NCTbAQpNbz0gJk1asA9P1') > 0 && readme.indexOf('prod_6NCTbAQpNbz0gJk1asA9P1') < 1200);
+  assert.ok(!readme.includes('prod_4jslo9QjLAJehF1jED0zLv'));
+  assert.ok(readme.includes(CREEM_PRO_MONTHLY_URL));
   assert.ok(readme.includes('tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp004_slopsquat'));
   assert.ok(readme.includes('einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp004_slopsquat'));
   assert.ok(CREEM_STARTER_PASS_9_URL.includes('prod_34dKCEf27Tx4xWTisGufUx'));
@@ -256,7 +254,8 @@ test('GitHub Action CLI writes SARIF, Job Summary, outputs, and blocks path trav
     const summary = fs.readFileSync(summaryPath, 'utf8');
     const outputs = fs.readFileSync(outputPath, 'utf8');
     assert.match(summary, /prod_6NCTbAQpNbz0gJk1asA9P1/);
-    assert.match(summary, /prod_4jslo9QjLAJehF1jED0zLv/);
+    assert.doesNotMatch(summary, /prod_4jslo9QjLAJehF1jED0zLv/);
+    assert.match(summary, /prod_1CENIyBiLdpYRZkObnGTce/);
     assert.match(outputs, /critical_count=1/);
 
     const root = path.resolve(import.meta.dirname, '..');
@@ -271,4 +270,15 @@ test('GitHub Action CLI writes SARIF, Job Summary, outputs, and blocks path trav
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('do not advertise the disputed VB1 annual SKU on any plugin sales surface', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  for (const file of ['action.yml', 'README.md', 'src/extension.js', 'src/scanner.js', 'src/cli.js', 'package.json']) {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.doesNotMatch(text, /prod_4jslo9QjLAJehF1jED0zLv|annual pro|\$49\s*\/\s*(yr|year)/i, file);
+  }
+  const ide = fs.readFileSync(path.join(root, 'src/extension.js'), 'utf8');
+  assert.ok(ide.includes('prod_1CENIyBiLdpYRZkObnGTce'));
+  assert.ok(ide.includes('slopsquatMcpGuard.activateKey'));
 });

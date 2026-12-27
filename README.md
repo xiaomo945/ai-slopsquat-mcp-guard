@@ -17,18 +17,20 @@ Check dependency files and MCP settings in your editor. The free local scan flag
 
 **When would I pay?** Stay on the free local scan for editor warnings. The extension's SARIF and pull request report export requires a paid key. For CI, check the GitHub Action above before buying. Live registry checks are a separate online operation.
 
+> For expense approval, confirm whether you can get the required PDF/VAT receipt via Creem before purchase.
+>
 > **Pro (1-Field IDE Activation, No Account Required):**
-> - **30-Day Pass ($9, 1,000 live checks)**: [Get $9 Starter Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx) | **Annual ($49/yr, 10k/mo)**: [Get Annual Pro](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv) | **Monthly ($19/mo)**: [Get Monthly Pro](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
+> - **30-Day Pass ($9, 1,000 live checks)**: [Get $9 Starter Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx) | **Monthly ($19/mo)**: [Get Monthly Pro](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
 > - **Free Online Web Tool**: [tryouraitools.com/tools/vibecheck-rls-claude-audit/](https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=openvsx&utm_medium=readme&utm_campaign=exp004_slopsquat) | **Claim Key**: [slopsquat-api.tryouraitools.com/claim](https://slopsquat-api.tryouraitools.com/claim)
 > - **Installs**: [VS Code](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-slopsquat-mcp-guard) · [Open VSX](https://open-vsx.org/extension/flyinghippo/ai-slopsquat-mcp-guard) · [GitHub Action](https://github.com/marketplace/actions/ai-slopsquat-mcp-config-guard)
 
-| Capability | Free (Built-In) | 30-Day Pass ($9) | Starter Pro ($19/mo) | Annual Pro ($49/yr) |
-| :--- | :---: | :---: | :---: | :---: |
-| Local zero-upload `package.json`, `requirements.txt` & `mcp.json` scan | Unlimited | Unlimited | Unlimited | Unlimited |
-| Explicit opt-in live npm/PyPI 404, 30-day age & OSV CVE checks | 5/day | 1,000 / 30d | 1,000/mo | 10,000/mo |
-| 1-Click SARIF 2.1.0 & PR Markdown Security Report Export | - | Included | Included | Included |
-| Inline CodeLens + Manager Expense Note | Included | Included | Included | Included |
-| Account creation required? | None | None (1-field key) | None (1-field key) | None (1-field key) |
+| Capability | Free (Built-In) | 30-Day Pass ($9) | Starter Pro ($19/mo) |
+| :--- | :---: | :---: | :---: |
+| Local zero-upload `package.json`, `requirements.txt` & `mcp.json` scan | Unlimited | Unlimited | Unlimited |
+| Explicit opt-in live npm/PyPI 404, 30-day age & OSV CVE checks | 5/day | 1,000 / 30d | 1,000/mo |
+| 1-Click SARIF 2.1.0 & PR Markdown Security Report Export | - | Included | Included |
+| Inline CodeLens + Manager Expense Note | Included | Included | Included |
+| Account creation required? | None | None (1-field key) | None (1-field key) |
 
 ## What It Catches Free (100% Local Zero-Upload Static Scan)
 1. **`package.json` & `requirements.txt` Phantom / Slopsquat Risks**:
@@ -41,13 +43,12 @@ Check dependency files and MCP settings in your editor. The free local scan flag
    - Overly permissive filesystem roots (`/` or `C:\`) passed to filesystem MCP servers
    - Unencrypted `http://` remote MCP URLs (non-localhost)
 
-## Pro Audit & Export ($9 Starter Pass, $19/mo or $49/yr via Creem)
+## Pro Audit & Export ($9 Starter Pass, $19/mo via Creem)
 - **Live npm / PyPI Existence, 30-Day Age & OSV CVE Check** via our Hosted MCP Gateway (`https://slopsquat-api.tryouraitools.com/mcp`, explicit opt-in with 5 free daily calls without signup; sends package names & versions only).
 - **1-Click SARIF 2.1.0 & Markdown PR Security Report Export** (writes `.slopsquat-guard/report.sarif.json` and `.slopsquat-guard/PR_SECURITY_REPORT.md` for GitHub Code Scanning & PR reviews).
 - **Instant Activation**:
   - 30-Day Starter Pass ($9 for 30 days, 1,000 live checks): `https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx`
   - Starter Pro Export ($19/mo, 1,000 live checks/mo, cancel anytime): `https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1`
-  - Annual Pro Bundle ($49/yr via Creem): `https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv`
   - Self-serve Bearer key claim: `https://slopsquat-api.tryouraitools.com/claim`
 
 ## Related Developer Security & Compliance Toolkits

@@ -3,7 +3,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  CREEM_PRO_ANNUAL_URL,
   CREEM_PRO_MONTHLY_URL,
   HOSTED_GATEWAY_MCP_URL,
   KEY_CLAIM_URL,
@@ -71,7 +70,6 @@ function buildCiSummary(audit, { liveUsed = false, sarifPath = '' } = {}) {
     `- **30-Day Solo Pass ($9 one-time, 1,000 live checks, zero auto-renew)**: [Get $9 Solo Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)`,
     `- **90-Day Team Project Pass ($49 one-time, up to 5 devs, 15,000 checks, single VAT receipt)**: [Get $49 Team Pass](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)`,
     `- **Starter Pro ($19/mo, 1,000 live checks/mo, cancel anytime)**: [Subscribe via Creem](${CREEM_PRO_MONTHLY_URL})`,
-    `- **Annual Pro Bundle ($49/yr, 10,000 live checks/mo)**: [Get Annual Pro](${CREEM_PRO_ANNUAL_URL})`,
     `- **Instant Bearer Key Claim**: [Claim Key from Checkout ID](${KEY_CLAIM_URL})`,
     '',
   );
