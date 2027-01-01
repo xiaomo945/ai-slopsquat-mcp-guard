@@ -110,3 +110,7 @@ npm run package
 ### Empirical Research: 2027 Open VSX AI Coding & MCP Extension Supply-Chain Audit (#46)
 - **Full Empirical Report**: [2027 Open VSX AI Coding & MCP Extension OIDC Provenance Audit](https://tryouraitools.com/research/openvsx-ai-coding-mcp-extension-supply-chain-audit-2027/) (Audit of top 120 Open VSX AI coding and MCP extensions representing 167.62M installs: 95.0% / 114 of 120 covering 88.55M installs lack OIDC Trusted Publishing provenance, 10.0% sit in unverified namespaces, and average .vsix size reaches 36.52 MB)
 - **MIT Companion Dataset & Gist**: [GitHub Gist Raw Benchmark Summary](https://gist.github.com/xiaomo945/1836462e3f6bc7593882e064957051f3)
+
+## Feedback & Reviews
+
+Found a real issue caught before CI or production? Please [leave a quick review on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-slopsquat-mcp-guard&ssr=false#review-details) (or open a GitHub issue) so we can prioritize new checks.
