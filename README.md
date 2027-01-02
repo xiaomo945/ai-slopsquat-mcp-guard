@@ -9,6 +9,11 @@
 Check dependency files and MCP settings in your editor. The free local scan flags patterns worth reviewing, including floating versions and common package-name mistakes. Hosted checks share **2/day per IP**.
 [Install in VS Code](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-slopsquat-mcp-guard) · [Open VSX](https://open-vsx.org/extension/flyinghippo/ai-slopsquat-mcp-guard) · [GitHub Action](https://github.com/marketplace/actions/ai-slopsquat-mcp-config-guard)
 
+```bash
+code --install-extension flyinghippo.ai-slopsquat-mcp-guard
+```
+
+
 ## Try a local scan without installing a dependency
 
 1. Open an empty folder in the editor with the extension enabled. Save the line below as `package.json`. Use it as text only. Do not run a package installer.
